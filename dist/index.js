@@ -11,11 +11,8 @@
   for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
   return n;
 }
-function _arrayWithHoles(r) {
-  if (Array.isArray(r)) return r;
-}
-function _arrayWithoutHoles(r) {
-  if (Array.isArray(r)) return _arrayLikeToArray(r);
+function _callSpread(a, e, l) {
+  return a.apply(e, l);
 }
 function _defineProperty(e, r, t) {
   return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
@@ -35,30 +32,36 @@ function _extends() {
   }, _extends.apply(null, arguments);
 }
 function _iterableToArray(r) {
-  if ("undefined" != typeof Symbol && null != r[Symbol.iterator] || null != r["@@iterator"]) return Array.from(r);
+  var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value);
+    return o;
+  }
 }
-function _iterableToArrayLimit(r, l) {
-  var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-  if (null != t) {
-    var e,
+function _iterableToArrayLimit(r, t) {
+  var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+  if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
+  if (null != e) {
+    var l,
       n,
       i,
-      u,
-      a = [],
-      f = true,
-      o = false;
+      a,
+      u = [],
+      o = true,
+      f = false;
     try {
-      if (i = (t = t.call(r)).next, 0 === l) ; else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
+      if (i = (e = e.call(r)).next, 0 === t) ; else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0);
     } catch (r) {
-      o = true, n = r;
+      f = true, n = r;
     } finally {
       try {
-        if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
+        if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return;
       } finally {
-        if (o) throw n;
+        if (f) throw n;
       }
     }
-    return a;
+    return u;
   }
 }
 function _nonIterableRest() {
@@ -109,7 +112,7 @@ function _objectWithoutPropertiesLoose(r, e) {
   return t;
 }
 function _slicedToArray(r, e) {
-  return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
+  return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
 }
 function _taggedTemplateLiteral(e, t) {
   return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, {
@@ -119,17 +122,13 @@ function _taggedTemplateLiteral(e, t) {
   }));
 }
 function _toConsumableArray(r) {
-  return _arrayWithoutHoles(r) || _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableSpread();
+  var a = _iterableToArray(r);
+  return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread();
 }
 function _toPrimitive(t, e) {
-  if ("object" != typeof t || !t) return t;
-  var r;
-  if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
-    var i = r.call(t, e);
-    if ("object" != typeof i) return i;
-    throw new TypeError("@@toPrimitive must return a primitive value.");
-  }
-  return ("string" === e ? String : Number)(t);
+  if ("object" != typeof t && "function" != typeof t || !t) return t;
+  for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != typeof (o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o;
+  throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value");
 }
 function _toPropertyKey(t) {
   var i = _toPrimitive(t, "string");
@@ -172,7 +171,7 @@ function combineSx() {
       sx[_key] = arguments[_key];
     }
     sx.forEach(function (v) {
-      return v && finalSx.push.apply(finalSx, _toConsumableArray(Array.isArray(v) ? v : [v]));
+      return v && _callSpread(finalSx.push, finalSx, _toConsumableArray(Array.isArray(v) ? v : [v]));
     });
   }
   return finalSx;
@@ -459,7 +458,9 @@ function typographyColorToSxColor(color) {
       }, /*#__PURE__*/React.createElement(material.Stack, {
         direction: "row",
         spacing: 0.5,
-        alignItems: "center"
+        sx: {
+          alignItems: "center"
+        }
       }, item_1.icon && /*#__PURE__*/React.createElement(reactComponent.PIcon, {
         sx: {
           color: item_1.dividerColor || dividerColor
@@ -483,7 +484,9 @@ function typographyColorToSxColor(color) {
       }, /*#__PURE__*/React.createElement(material.Stack, {
         direction: "row",
         spacing: 0.5,
-        alignItems: "center"
+        sx: {
+          alignItems: "center"
+        }
       }, item_1.icon && /*#__PURE__*/React.createElement(reactComponent.PIcon, {
         sx: {
           color: finalLabelColor
@@ -556,126 +559,77 @@ function typographyColorToSxColor(color) {
     t8 = $[31];
   }
   return t8;
-}// src/function/debounce.ts
-/**
-* Creates a debounced function that delays invoking the provided function until after `debounceMs` milliseconds
-* have elapsed since the last time the debounced function was invoked. The debounced function also has a `cancel`
-* method to cancel any pending execution.
-*
-* @template F - The type of function.
-* @param func - The function to debounce.
-* @param debounceMs - The number of milliseconds to delay.
-* @param options - The options object
-* @param options.signal - An optional AbortSignal to cancel the debounced function.
-* @param options.edges - An optional array specifying whether the function should be invoked on the leading edge, trailing edge, or both.
-* @returns A new debounced function with a `cancel` method.
-*
-* @example
-* const debouncedFunction = debounce(() => {
-*   console.log('Function executed');
-* }, 1000);
-*
-* // Will log 'Function executed' after 1 second if not called again in that time
-* debouncedFunction();
-*
-* // Will not log anything as the previous call is canceled
-* debouncedFunction.cancel();
-*
-* // With AbortSignal
-* const controller = new AbortController();
-* const signal = controller.signal;
-* const debouncedWithSignal = debounce(() => {
-*  console.log('Function executed');
-* }, 1000, { signal });
-*
-* debouncedWithSignal();
-*
-* // Will cancel the debounced function call
-* controller.abort();
-*/
-function debounce$1(func, debounceMs, { signal, edges } = {}) {
+}// src/compat/function/debounce.ts
+function debounce(func, debounceMs = 0, options = {}) {
+	if (typeof options !== "object") options = {};
+	const { leading = false, trailing = true } = options;
+	const wait = Number(debounceMs) || 0;
+	const maxWait = "maxWait" in options ? Math.max(Number(options.maxWait) || 0, wait) : null;
 	let pendingThis = void 0;
 	let pendingArgs = null;
-	const leading = edges != null && edges.includes("leading");
-	const trailing = edges == null || edges.includes("trailing");
+	let result = void 0;
+	let timeoutId = null;
+	let lastCallAt = null;
+	let lastInvokeAt = 0;
 	const invoke = () => {
-		if (pendingArgs !== null) {
-			func.apply(pendingThis, pendingArgs);
-			pendingThis = void 0;
-			pendingArgs = null;
-		}
+		const thisArg = pendingThis;
+		const args = pendingArgs;
+		pendingThis = void 0;
+		pendingArgs = null;
+		lastInvokeAt = Date.now();
+		result = func.apply(thisArg, args);
+	};
+	const isInvokeDue = (now) => lastCallAt === null || now - lastCallAt >= wait || maxWait !== null && now - lastInvokeAt >= maxWait;
+	const schedule = (ms) => {
+		timeoutId = setTimeout(onTimerEnd, Math.min(ms, 2147483647));
 	};
 	const onTimerEnd = () => {
-		if (trailing) invoke();
-		cancel();
+		const now = Date.now();
+		if (isInvokeDue(now)) {
+			flush();
+			return;
+		}
+		const untilWait = wait - (now - lastCallAt);
+		schedule(maxWait === null ? untilWait : Math.min(untilWait, maxWait - (now - lastInvokeAt)));
 	};
-	let timeoutId = null;
-	const schedule = () => {
-		if (timeoutId != null) clearTimeout(timeoutId);
-		timeoutId = setTimeout(() => {
-			timeoutId = null;
-			onTimerEnd();
-		}, debounceMs);
-	};
-	const cancelTimer = () => {
+	const cancel = () => {
 		if (timeoutId !== null) {
 			clearTimeout(timeoutId);
 			timeoutId = null;
 		}
-	};
-	const cancel = () => {
-		cancelTimer();
 		pendingThis = void 0;
 		pendingArgs = null;
+		lastCallAt = null;
+		lastInvokeAt = 0;
 	};
 	const flush = () => {
-		invoke();
+		if (timeoutId === null) return result;
+		timeoutId = null;
+		if (trailing && pendingArgs !== null) invoke();
+		else {
+			pendingThis = void 0;
+			pendingArgs = null;
+		}
+		return result;
 	};
 	const debounced = function(...args) {
-		if (signal === null || signal === void 0 ? void 0 : signal.aborted) return;
+		const now = Date.now();
+		const isDue = isInvokeDue(now);
 		pendingThis = this;
 		pendingArgs = args;
-		const isFirstCall = timeoutId == null;
-		schedule();
-		if (leading && isFirstCall) invoke();
+		lastCallAt = now;
+		if (isDue && timeoutId === null) {
+			lastInvokeAt = now;
+			schedule(wait);
+			if (leading) invoke();
+		} else if (isDue && maxWait !== null) {
+			clearTimeout(timeoutId);
+			schedule(wait);
+			invoke();
+		} else if (timeoutId === null) schedule(wait);
+		return result;
 	};
-	debounced.schedule = schedule;
 	debounced.cancel = cancel;
-	debounced.flush = flush;
-	signal === null || signal === void 0 || signal.addEventListener("abort", cancel, { once: true });
-	return debounced;
-}// src/compat/function/debounce.ts
-function debounce(func, debounceMs = 0, options = {}) {
-	if (typeof options !== "object") options = {};
-	const { leading = false, trailing = true, maxWait } = options;
-	const edges = Array(2);
-	if (leading) edges[0] = "leading";
-	if (trailing) edges[1] = "trailing";
-	let result = void 0;
-	let pendingAt = null;
-	const _debounced = debounce$1(function(...args) {
-		result = func.apply(this, args);
-		pendingAt = null;
-	}, debounceMs, { edges });
-	const debounced = function(...args) {
-		if (maxWait != null) {
-			if (pendingAt === null) pendingAt = Date.now();
-			if (Date.now() - pendingAt >= maxWait) {
-				if (leading || trailing) result = func.apply(this, args);
-				pendingAt = Date.now();
-				_debounced.cancel();
-				_debounced.schedule();
-				return result;
-			}
-		}
-		_debounced.apply(this, args);
-		return result;
-	};
-	const flush = () => {
-		_debounced.flush();
-		return result;
-	};
-	debounced.cancel = _debounced.cancel;
 	debounced.flush = flush;
 	return debounced;
 }// src/compat/function/throttle.ts
@@ -719,230 +673,193 @@ function throttle(func, throttleMs = 0, options = {}) {
 }/**
  * Wraps the resize callback with a es-toolkit debounce / throttle based on the refresh mode
  */
-var patchResizeCallback = function patchResizeCallback(resizeCallback, refreshMode, refreshRate, refreshOptions) {
-  switch (refreshMode) {
-    case 'debounce':
-      return debounce(resizeCallback, refreshRate, refreshOptions);
-    case 'throttle':
-      return throttle(resizeCallback, refreshRate, refreshOptions);
-    default:
-      return resizeCallback;
-  }
+const patchResizeCallback = (resizeCallback, refreshMode, refreshRate, refreshOptions) => {
+    switch (refreshMode) {
+        case 'debounce':
+            return debounce(resizeCallback, refreshRate, refreshOptions);
+        case 'throttle':
+            return throttle(resizeCallback, refreshRate, refreshOptions);
+        default:
+            return resizeCallback;
+    }
 };
 /**
  * A custom hook that converts a callback to a ref to avoid triggering re-renders when passed as a
  * prop or avoid re-executing effects when passed as a dependency
  */
-var useCallbackRef =
+const useCallbackRef = 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function useCallbackRef(callback) {
-  var callbackRef = React__namespace.useRef(callback);
-  React__namespace.useEffect(function () {
-    callbackRef.current = callback;
-  });
-  return React__namespace.useMemo(function () {
-    return function () {
-      var _a2;
-      var _a;
-      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-        args[_key] = arguments[_key];
-      }
-      return (_a = callbackRef.current) === null || _a === void 0 ? void 0 : (_a2 = _a).call.apply(_a2, [callbackRef].concat(args));
-    };
-  }, []);
+(callback) => {
+    const callbackRef = React__namespace.useRef(callback);
+    React__namespace.useEffect(() => {
+        callbackRef.current = callback;
+    });
+    return React__namespace.useMemo(() => ((...args) => { var _a; return (_a = callbackRef.current) === null || _a === void 0 ? void 0 : _a.call(callbackRef, ...args); }), []);
 };
 /** `useRef` hook doesn't handle conditional rendering or dynamic ref changes.
  * This hook creates a proxy that ensures that `refElement` is updated whenever the ref is changed. */
-var useRefProxy =
+const useRefProxy = 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function useRefProxy(targetRef) {
-  // we are going to use this ref to store the last element that was passed to the hook
-  var _React$useState = React__namespace.useState((targetRef === null || targetRef === void 0 ? void 0 : targetRef.current) || null),
-    _React$useState2 = _slicedToArray(_React$useState, 2),
-    refElement = _React$useState2[0],
-    setRefElement = _React$useState2[1];
-  // if targetRef is passed, we need to update the refElement
-  // we have to use setTimeout because ref get assigned after the hook is called
-  // in the future releases we are going to remove targetRef and force users to use ref returned by the hook
-  if (targetRef) {
-    setTimeout(function () {
-      if (targetRef.current !== refElement) {
-        setRefElement(targetRef.current);
-      }
-    }, 0);
-  }
-  // this is a memo that will be called every time the ref is changed
-  // This proxy will properly call setState either when the ref is called as a function or when `.current` is set
-  // we call setState inside to trigger rerender
-  var refProxy = React__namespace.useMemo(function () {
-    return new Proxy(function (node) {
-      if (node !== refElement) {
-        setRefElement(node);
-      }
+(targetRef) => {
+    // we are going to use this ref to store the last element that was passed to the hook
+    const [refElement, setRefElement] = React__namespace.useState((targetRef === null || targetRef === void 0 ? void 0 : targetRef.current) || null);
+    // if targetRef is passed, we need to update the refElement
+    // we have to use setTimeout because ref get assigned after the hook is called
+    // in the future releases we are going to remove targetRef and force users to use ref returned by the hook
+    if (targetRef) {
+        setTimeout(() => {
+            if (targetRef.current !== refElement) {
+                setRefElement(targetRef.current);
+            }
+        }, 0);
+    }
+    // this is a memo that will be called every time the ref is changed
+    // This proxy will properly call setState either when the ref is called as a function or when `.current` is set
+    // we call setState inside to trigger rerender
+    const refProxy = React__namespace.useMemo(() => new Proxy((node) => {
+        if (node !== refElement) {
+            setRefElement(node);
+        }
     }, {
-      get: function get(target, prop) {
-        if (prop === 'current') {
-          return refElement;
-        }
-        return target[prop];
-      },
-      set: function set(target, prop, value) {
-        if (prop === 'current') {
-          setRefElement(value);
-        } else {
-          target[prop] = value;
-        }
-        return true;
-      }
-    });
-  }, [refElement]);
-  return {
-    refProxy: refProxy,
-    refElement: refElement,
-    setRefElement: setRefElement
-  };
+        get(target, prop) {
+            if (prop === 'current') {
+                return refElement;
+            }
+            return target[prop];
+        },
+        set(target, prop, value) {
+            if (prop === 'current') {
+                setRefElement(value);
+            }
+            else {
+                target[prop] = value;
+            }
+            return true;
+        },
+    }), [refElement]);
+    return { refProxy, refElement, setRefElement };
 };
 /** Calculates the dimensions of the element based on the current box model.
  * @see https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/The_box_model
  */
-var getDimensions = function getDimensions(entry, box) {
-  // Value	          Border	  Padding	  Inner Content
-  // ---------------------------------------------------
-  // 'border-box'	    Yes	      Yes	      Yes
-  // 'content-box'	  No	      No	      Yes
-  //  undefined       No	      No?	      Yes
-  var _a, _b;
-  var borderBox = (_a = entry.borderBoxSize) === null || _a === void 0 ? void 0 : _a[0];
-  var contentBox = (_b = entry.contentBoxSize) === null || _b === void 0 ? void 0 : _b[0];
-  if (box === 'border-box' && borderBox) {
+const getDimensions = (entry, box) => {
+    // Value	          Border	  Padding	  Inner Content
+    // ---------------------------------------------------
+    // 'border-box'	    Yes	      Yes	      Yes
+    // 'content-box'	  No	      No	      Yes
+    //  undefined       No	      No?	      Yes
+    var _a, _b;
+    const borderBox = (_a = entry.borderBoxSize) === null || _a === void 0 ? void 0 : _a[0];
+    const contentBox = (_b = entry.contentBoxSize) === null || _b === void 0 ? void 0 : _b[0];
+    if (box === 'border-box' && borderBox) {
+        return {
+            width: borderBox.inlineSize,
+            height: borderBox.blockSize,
+        };
+    }
+    if (box === 'content-box' && contentBox) {
+        return {
+            width: contentBox.inlineSize,
+            height: contentBox.blockSize,
+        };
+    }
     return {
-      width: borderBox.inlineSize,
-      height: borderBox.blockSize
+        width: entry.contentRect.width,
+        height: entry.contentRect.height,
     };
-  }
-  if (box === 'content-box' && contentBox) {
-    return {
-      width: contentBox.inlineSize,
-      height: contentBox.blockSize
-    };
-  }
-  return {
-    width: entry.contentRect.width,
-    height: entry.contentRect.height
-  };
 };// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function useResizeDetector() {
-  var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
-    _ref$skipOnMount = _ref.skipOnMount,
-    skipOnMount = _ref$skipOnMount === void 0 ? false : _ref$skipOnMount,
-    refreshMode = _ref.refreshMode,
-    _ref$refreshRate = _ref.refreshRate,
-    refreshRate = _ref$refreshRate === void 0 ? 1000 : _ref$refreshRate,
-    refreshOptions = _ref.refreshOptions,
-    _ref$handleWidth = _ref.handleWidth,
-    handleWidth = _ref$handleWidth === void 0 ? true : _ref$handleWidth,
-    _ref$handleHeight = _ref.handleHeight,
-    handleHeight = _ref$handleHeight === void 0 ? true : _ref$handleHeight,
-    targetRef = _ref.targetRef,
-    observerOptions = _ref.observerOptions,
-    onResize = _ref.onResize,
-    _ref$disableRerender = _ref.disableRerender,
-    disableRerender = _ref$disableRerender === void 0 ? false : _ref$disableRerender;
-  // If `skipOnMount` is enabled, skip the first resize event
-  var skipResize = React.useRef(skipOnMount);
-  // Wrap the `onResize` callback with a ref to avoid re-renders
-  var onResizeRef = useCallbackRef(onResize);
-  var _useState = React.useState({
-      width: undefined,
-      height: undefined
-    }),
-    _useState2 = _slicedToArray(_useState, 2),
-    size = _useState2[0],
-    setSize = _useState2[1];
-  var sizeRef = React.useRef({
-    width: undefined,
-    height: undefined
-  });
-  // Create a proxy ref to handle conditional rendering and dynamic ref changes of the target element
-  var _useRefProxy = useRefProxy(targetRef),
-    refProxy = _useRefProxy.refProxy,
-    refElement = _useRefProxy.refElement;
-  var _ref2 = observerOptions || {},
-    box = _ref2.box;
-  var resizeCallback = React.useCallback(function (entries) {
-    if (!handleWidth && !handleHeight) return;
-    if (skipResize.current) {
-      skipResize.current = false;
-      return;
-    }
-    // Only update the size if one of the observed dimensions has changed
-    var shouldSetSize = function shouldSetSize(prevSize, nextSize) {
-      return handleWidth && prevSize.width !== nextSize.width || handleHeight && prevSize.height !== nextSize.height;
-    };
-    entries.forEach(function (entry) {
-      var dimensions = getDimensions(entry, box);
-      if (disableRerender) {
-        if (shouldSetSize(sizeRef.current, dimensions)) {
-          sizeRef.current.width = dimensions.width;
-          sizeRef.current.height = dimensions.height;
-          onResizeRef === null || onResizeRef === void 0 ? void 0 : onResizeRef({
-            width: dimensions.width,
-            height: dimensions.height,
-            entry: entry
-          });
-        }
-      } else {
-        setSize(function (prevSize) {
-          if (!shouldSetSize(prevSize, dimensions)) return prevSize;
-          onResizeRef === null || onResizeRef === void 0 ? void 0 : onResizeRef({
-            width: dimensions.width,
-            height: dimensions.height,
-            entry: entry
-          });
-          return dimensions;
-        });
-      }
+function useResizeDetector({ skipOnMount = false, refreshMode, refreshRate = 1000, refreshOptions, handleWidth = true, handleHeight = true, targetRef, observerOptions, onResize, disableRerender = false, } = {}) {
+    // If `skipOnMount` is enabled, skip the first resize event
+    const skipResize = React.useRef(skipOnMount);
+    // Wrap the `onResize` callback with a ref to avoid re-renders
+    const onResizeRef = useCallbackRef(onResize);
+    const [size, setSize] = React.useState({
+        width: undefined,
+        height: undefined,
     });
-  }, [handleWidth, handleHeight, skipResize, box, disableRerender]);
-  // Throttle/Debounce the resize event if refreshMode is configured
-  var resizeHandler = React.useCallback(patchResizeCallback(resizeCallback, refreshMode, refreshRate, refreshOptions), [resizeCallback, refreshMode, refreshRate, refreshOptions]);
-  // Attach ResizeObserver to the element
-  React.useEffect(function () {
-    var resizeObserver;
-    if (refElement) {
-      try {
-        resizeObserver = new window.ResizeObserver(resizeHandler);
-        resizeObserver.observe(refElement, observerOptions);
-      } catch (error) {
-        console.warn('ResizeObserver not supported or failed to initialize:', error);
-      }
-    }
-    // If refElement is not available, reset the size
-    else if (size.width || size.height) {
-      onResizeRef === null || onResizeRef === void 0 ? void 0 : onResizeRef({
-        width: null,
-        height: null,
-        entry: null
-      });
-      sizeRef.current.width = undefined;
-      sizeRef.current.height = undefined;
-      if (!disableRerender) {
-        setSize({
-          width: undefined,
-          height: undefined
+    const sizeRef = React.useRef({
+        width: undefined,
+        height: undefined,
+    });
+    // Create a proxy ref to handle conditional rendering and dynamic ref changes of the target element
+    const { refProxy, refElement } = useRefProxy(targetRef);
+    const { box } = observerOptions || {};
+    const resizeCallback = React.useCallback((entries) => {
+        if (!handleWidth && !handleHeight)
+            return;
+        if (skipResize.current) {
+            skipResize.current = false;
+            return;
+        }
+        // Only update the size if one of the observed dimensions has changed
+        const shouldSetSize = (prevSize, nextSize) => (handleWidth && prevSize.width !== nextSize.width) || (handleHeight && prevSize.height !== nextSize.height);
+        entries.forEach((entry) => {
+            const dimensions = getDimensions(entry, box);
+            if (disableRerender) {
+                if (shouldSetSize(sizeRef.current, dimensions)) {
+                    sizeRef.current.width = dimensions.width;
+                    sizeRef.current.height = dimensions.height;
+                    onResizeRef === null || onResizeRef === void 0 ? void 0 : onResizeRef({
+                        width: dimensions.width,
+                        height: dimensions.height,
+                        entry,
+                    });
+                }
+            }
+            else {
+                setSize((prevSize) => {
+                    if (!shouldSetSize(prevSize, dimensions))
+                        return prevSize;
+                    onResizeRef === null || onResizeRef === void 0 ? void 0 : onResizeRef({
+                        width: dimensions.width,
+                        height: dimensions.height,
+                        entry,
+                    });
+                    return dimensions;
+                });
+            }
         });
-      }
-    }
-    // Disconnect the ResizeObserver when the component is unmounted
-    return function () {
-      var _a, _b, _c;
-      (_a = resizeObserver === null || resizeObserver === void 0 ? void 0 : resizeObserver.disconnect) === null || _a === void 0 ? void 0 : _a.call(resizeObserver);
-      (_c = (_b = resizeHandler).cancel) === null || _c === void 0 ? void 0 : _c.call(_b);
-    };
-  }, [resizeHandler, refElement]);
-  return Object.assign({
-    ref: refProxy
-  }, disableRerender ? sizeRef.current : size);
+    }, [handleWidth, handleHeight, skipResize, box, disableRerender]);
+    // Throttle/Debounce the resize event if refreshMode is configured
+    const resizeHandler = React.useCallback(patchResizeCallback(resizeCallback, refreshMode, refreshRate, refreshOptions), [
+        resizeCallback,
+        refreshMode,
+        refreshRate,
+        refreshOptions,
+    ]);
+    // Attach ResizeObserver to the element
+    React.useEffect(() => {
+        let resizeObserver;
+        if (refElement) {
+            try {
+                resizeObserver = new window.ResizeObserver(resizeHandler);
+                resizeObserver.observe(refElement, observerOptions);
+            }
+            catch (error) {
+                console.warn('ResizeObserver not supported or failed to initialize:', error);
+            }
+        }
+        // If refElement is not available, reset the size
+        else if (size.width || size.height) {
+            onResizeRef === null || onResizeRef === void 0 ? void 0 : onResizeRef({
+                width: null,
+                height: null,
+                entry: null,
+            });
+            sizeRef.current.width = undefined;
+            sizeRef.current.height = undefined;
+            if (!disableRerender) {
+                setSize({ width: undefined, height: undefined });
+            }
+        }
+        // Disconnect the ResizeObserver when the component is unmounted
+        return () => {
+            var _a, _b, _c;
+            (_a = resizeObserver === null || resizeObserver === void 0 ? void 0 : resizeObserver.disconnect) === null || _a === void 0 ? void 0 : _a.call(resizeObserver);
+            (_c = (_b = resizeHandler).cancel) === null || _c === void 0 ? void 0 : _c.call(_b);
+        };
+    }, [resizeHandler, refElement]);
+    return Object.assign({ ref: refProxy }, (disableRerender ? sizeRef.current : size));
 }var _templateObject$3;
 var StyledBodyRow = material.styled(material.TableRow)(function (_ref) {
   var theme = _ref.theme;
@@ -1372,68 +1289,78 @@ function _temp$4(sx_1) {
   }
   return t2;
 }var PTablePagination = function PTablePagination(t0) {
-  var $ = compilerRuntime.c(14);
+  var $ = compilerRuntime.c(16);
   var className = t0.className,
     style = t0.style,
     sx = t0.sx,
     paging = t0.paging,
     align = t0.align,
     onChange = t0.onChange;
-  var t1 = paging.last_page;
-  var t2 = paging.current_page;
-  var t3;
-  if ($[0] !== className) {
-    t3 = classNames("PTablePagination", className);
-    $[0] = className;
-    $[1] = t3;
-  } else {
-    t3 = $[1];
-  }
-  var t4;
-  if ($[2] !== onChange) {
-    t4 = function t4(e, page) {
-      if (onChange) {
-        onChange(page);
-      }
+  var t1;
+  if ($[0] !== align) {
+    t1 = {
+      alignItems: align
     };
-    $[2] = onChange;
+    $[0] = align;
+    $[1] = t1;
+  } else {
+    t1 = $[1];
+  }
+  var t2 = paging.last_page;
+  var t3 = paging.current_page;
+  var t4;
+  if ($[2] !== className) {
+    t4 = classNames("PTablePagination", className);
+    $[2] = className;
     $[3] = t4;
   } else {
     t4 = $[3];
   }
   var t5;
-  if ($[4] !== paging.current_page || $[5] !== paging.last_page || $[6] !== style || $[7] !== sx || $[8] !== t3 || $[9] !== t4) {
-    t5 = /*#__PURE__*/React.createElement(material.Pagination, {
-      count: t1,
-      page: t2,
-      color: "primary",
-      className: t3,
-      style: style,
-      sx: sx,
-      onChange: t4
-    });
-    $[4] = paging.current_page;
-    $[5] = paging.last_page;
-    $[6] = style;
-    $[7] = sx;
-    $[8] = t3;
-    $[9] = t4;
-    $[10] = t5;
+  if ($[4] !== onChange) {
+    t5 = function t5(e, page) {
+      if (onChange) {
+        onChange(page);
+      }
+    };
+    $[4] = onChange;
+    $[5] = t5;
   } else {
-    t5 = $[10];
+    t5 = $[5];
   }
   var t6;
-  if ($[11] !== align || $[12] !== t5) {
-    t6 = /*#__PURE__*/React.createElement(material.Stack, {
-      alignItems: align
-    }, t5);
-    $[11] = align;
-    $[12] = t5;
-    $[13] = t6;
+  if ($[6] !== paging.current_page || $[7] !== paging.last_page || $[8] !== style || $[9] !== sx || $[10] !== t4 || $[11] !== t5) {
+    t6 = /*#__PURE__*/React.createElement(material.Pagination, {
+      count: t2,
+      page: t3,
+      color: "primary",
+      className: t4,
+      style: style,
+      sx: sx,
+      onChange: t5
+    });
+    $[6] = paging.current_page;
+    $[7] = paging.last_page;
+    $[8] = style;
+    $[9] = sx;
+    $[10] = t4;
+    $[11] = t5;
+    $[12] = t6;
   } else {
-    t6 = $[13];
+    t6 = $[12];
   }
-  return t6;
+  var t7;
+  if ($[13] !== t1 || $[14] !== t6) {
+    t7 = /*#__PURE__*/React.createElement(material.Stack, {
+      sx: t1
+    }, t6);
+    $[13] = t1;
+    $[14] = t6;
+    $[15] = t7;
+  } else {
+    t7 = $[15];
+  }
+  return t7;
 };function PTableContextProvider(t0) {
   var $ = compilerRuntime.c(3);
   var children = t0.children,
@@ -1945,47 +1872,60 @@ function _temp$3(cell) {
       id: item.id == null ? "".concat(uuid.v4(), "_").concat(index) : item.id
     }, item);
   });
-}var CSS = /*#__PURE__*/Object.freeze({
+}const CSS = /*#__PURE__*/Object.freeze({
   Translate: {
-    toString: function toString(transform) {
+    toString(transform) {
       if (!transform) {
         return;
       }
-      var x = transform.x,
-        y = transform.y;
+
+      const {
+        x,
+        y
+      } = transform;
       return "translate3d(" + (x ? Math.round(x) : 0) + "px, " + (y ? Math.round(y) : 0) + "px, 0)";
     }
+
   },
   Scale: {
-    toString: function toString(transform) {
+    toString(transform) {
       if (!transform) {
         return;
       }
-      var scaleX = transform.scaleX,
-        scaleY = transform.scaleY;
+
+      const {
+        scaleX,
+        scaleY
+      } = transform;
       return "scaleX(" + scaleX + ") scaleY(" + scaleY + ")";
     }
+
   },
   Transform: {
-    toString: function toString(transform) {
+    toString(transform) {
       if (!transform) {
         return;
       }
+
       return [CSS.Translate.toString(transform), CSS.Scale.toString(transform)].join(' ');
     }
+
   },
   Transition: {
-    toString: function toString(_ref) {
-      var property = _ref.property,
-        duration = _ref.duration,
-        easing = _ref.easing;
+    toString(_ref) {
+      let {
+        property,
+        duration,
+        easing
+      } = _ref;
       return property + " " + duration + "ms " + easing;
     }
+
   }
 });var _templateObject;
 var StyledButtonsBox = material.styled(material.Box)(_templateObject || (_templateObject = _taggedTemplateLiteral(["\n  display: flex;\n  flex-wrap: wrap;\n  gap: 5px;\n"])));
 function PTableBodyCell(t0) {
-  var $ = compilerRuntime.c(98);
+  var $ = compilerRuntime.c(100);
   var ref = t0.ref,
     className = t0.className,
     style = t0.style,
@@ -2266,9 +2206,19 @@ function PTableBodyCell(t0) {
         }
       case "buttons":
         {
+          var _t9;
+          if ($[49] !== buttonsBoxJustifyContent) {
+            _t9 = {
+              justifyContent: buttonsBoxJustifyContent
+            };
+            $[49] = buttonsBoxJustifyContent;
+            $[50] = _t9;
+          } else {
+            _t9 = $[50];
+          }
           newData = /*#__PURE__*/React.createElement(StyledButtonsBox, {
             className: "PTableBodyCell-buttons-box",
-            justifyContent: buttonsBoxJustifyContent,
+            sx: _t9,
             onClick: menuOpen ? undefined : _temp3$1
           }, newData);
           break bb1;
@@ -2276,75 +2226,75 @@ function PTableBodyCell(t0) {
       case "img":
         {
           var _column$tooltipProps, _column$tooltipProps2;
-          var _t9;
-          if ($[49] === Symbol["for"]("react.memo_cache_sentinel")) {
-            _t9 = {
+          var _t0;
+          if ($[51] === Symbol["for"]("react.memo_cache_sentinel")) {
+            _t0 = {
               maxWidth: "100%",
               verticalAlign: "middle"
             };
-            $[49] = _t9;
+            $[51] = _t0;
           } else {
-            _t9 = $[49];
+            _t0 = $[51];
           }
           var img = /*#__PURE__*/React.createElement("img", {
             src: newData,
-            style: _t9,
+            style: _t0,
             alt: ""
           });
           var placement = (_column$tooltipProps = column.tooltipProps) !== null && _column$tooltipProps !== void 0 && _column$tooltipProps.placement ? (_column$tooltipProps2 = column.tooltipProps) === null || _column$tooltipProps2 === void 0 ? void 0 : _column$tooltipProps2.placement : "left";
-          var _t0 = newData;
-          var _t1 = menuOpen ? undefined : _temp4$1;
-          var _t10;
-          if ($[50] === Symbol["for"]("react.memo_cache_sentinel")) {
-            _t10 = {
+          var _t1 = newData;
+          var _t10 = menuOpen ? undefined : _temp4$1;
+          var _t11;
+          if ($[52] === Symbol["for"]("react.memo_cache_sentinel")) {
+            _t11 = {
               paddingTop: 3,
               paddingBottom: 3
             };
-            $[50] = _t10;
-          } else {
-            _t10 = $[50];
-          }
-          var _t11;
-          if ($[51] !== img) {
-            _t11 = /*#__PURE__*/React.createElement("div", {
-              style: _t10
-            }, img);
-            $[51] = img;
             $[52] = _t11;
           } else {
             _t11 = $[52];
           }
+          var _t12;
+          if ($[53] !== img) {
+            _t12 = /*#__PURE__*/React.createElement("div", {
+              style: _t11
+            }, img);
+            $[53] = img;
+            $[54] = _t12;
+          } else {
+            _t12 = $[54];
+          }
           var t14;
-          if ($[53] !== column.tooltipProps || $[54] !== img || $[55] !== placement || $[56] !== _t11) {
+          if ($[55] !== column.tooltipProps || $[56] !== img || $[57] !== placement || $[58] !== _t12) {
             t14 = /*#__PURE__*/React.createElement(material.Tooltip, _extends({
               className: "PTableBodyCell-tooltip",
-              title: _t11
+              title: _t12
             }, column.tooltipProps, {
               placement: placement
             }), img);
-            $[53] = column.tooltipProps;
-            $[54] = img;
-            $[55] = placement;
-            $[56] = _t11;
-            $[57] = t14;
+            $[55] = column.tooltipProps;
+            $[56] = img;
+            $[57] = placement;
+            $[58] = _t12;
+            $[59] = t14;
           } else {
-            t14 = $[57];
+            t14 = $[59];
           }
           var t15;
-          if ($[58] !== _t0 || $[59] !== _t1 || $[60] !== t14) {
+          if ($[60] !== _t1 || $[61] !== _t10 || $[62] !== t14) {
             t15 = /*#__PURE__*/React.createElement("a", {
-              href: _t0,
+              href: _t1,
               target: "_blank",
               rel: "noreferrer",
               tabIndex: -1,
-              onClick: _t1
+              onClick: _t10
             }, t14);
-            $[58] = _t0;
-            $[59] = _t1;
-            $[60] = t14;
-            $[61] = t15;
+            $[60] = _t1;
+            $[61] = _t10;
+            $[62] = t14;
+            $[63] = t15;
           } else {
-            t15 = $[61];
+            t15 = $[63];
           }
           newData = t15;
           break bb1;
@@ -2360,25 +2310,25 @@ function PTableBodyCell(t0) {
         {
           if (newData) {
             var dt_1 = dayjs(newData, column.dateFormat);
-            var _t12;
-            if ($[62] !== column.dateTwoLine) {
-              _t12 = column.dateTwoLine ? /*#__PURE__*/React.createElement("br", null) : " ";
-              $[62] = column.dateTwoLine;
-              $[63] = _t12;
-            } else {
-              _t12 = $[63];
-            }
             var _t13;
-            if ($[64] === Symbol["for"]("react.memo_cache_sentinel")) {
-              _t13 = {
+            if ($[64] !== column.dateTwoLine) {
+              _t13 = column.dateTwoLine ? /*#__PURE__*/React.createElement("br", null) : " ";
+              $[64] = column.dateTwoLine;
+              $[65] = _t13;
+            } else {
+              _t13 = $[65];
+            }
+            var _t14;
+            if ($[66] === Symbol["for"]("react.memo_cache_sentinel")) {
+              _t14 = {
                 opacity: 0.5
               };
-              $[64] = _t13;
+              $[66] = _t14;
             } else {
-              _t13 = $[64];
+              _t14 = $[66];
             }
-            newData = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, dt_1.format("YYYY-MM-DD")), _t12, /*#__PURE__*/React.createElement("span", {
-              style: _t13
+            newData = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, dt_1.format("YYYY-MM-DD")), _t13, /*#__PURE__*/React.createElement("span", {
+              style: _t14
             }, dt_1.format("HH:mm:ss")));
           }
           break bb1;
@@ -2387,25 +2337,25 @@ function PTableBodyCell(t0) {
         {
           if (newData) {
             var dt_0 = dayjs(newData, column.dateFormat);
-            var _t14;
-            if ($[65] !== column.dateTwoLine) {
-              _t14 = column.dateTwoLine ? /*#__PURE__*/React.createElement("br", null) : " ";
-              $[65] = column.dateTwoLine;
-              $[66] = _t14;
-            } else {
-              _t14 = $[66];
-            }
             var _t15;
-            if ($[67] === Symbol["for"]("react.memo_cache_sentinel")) {
-              _t15 = {
+            if ($[67] !== column.dateTwoLine) {
+              _t15 = column.dateTwoLine ? /*#__PURE__*/React.createElement("br", null) : " ";
+              $[67] = column.dateTwoLine;
+              $[68] = _t15;
+            } else {
+              _t15 = $[68];
+            }
+            var _t16;
+            if ($[69] === Symbol["for"]("react.memo_cache_sentinel")) {
+              _t16 = {
                 opacity: 0.5
               };
-              $[67] = _t15;
+              $[69] = _t16;
             } else {
-              _t15 = $[67];
+              _t16 = $[69];
             }
-            newData = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, dt_0.format("YYYY-MM-DD")), _t14, /*#__PURE__*/React.createElement("span", {
-              style: _t15
+            newData = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, dt_0.format("YYYY-MM-DD")), _t15, /*#__PURE__*/React.createElement("span", {
+              style: _t16
             }, dt_0.format("HH\uC2DC")));
           }
           break bb1;
@@ -2414,25 +2364,25 @@ function PTableBodyCell(t0) {
         {
           if (newData) {
             var dt = dayjs(newData, column.dateFormat);
-            var _t16;
-            if ($[68] !== column.dateTwoLine) {
-              _t16 = column.dateTwoLine ? /*#__PURE__*/React.createElement("br", null) : " ";
-              $[68] = column.dateTwoLine;
-              $[69] = _t16;
-            } else {
-              _t16 = $[69];
-            }
             var _t17;
-            if ($[70] === Symbol["for"]("react.memo_cache_sentinel")) {
-              _t17 = {
+            if ($[70] !== column.dateTwoLine) {
+              _t17 = column.dateTwoLine ? /*#__PURE__*/React.createElement("br", null) : " ";
+              $[70] = column.dateTwoLine;
+              $[71] = _t17;
+            } else {
+              _t17 = $[71];
+            }
+            var _t18;
+            if ($[72] === Symbol["for"]("react.memo_cache_sentinel")) {
+              _t18 = {
                 opacity: 0.5
               };
-              $[70] = _t17;
+              $[72] = _t18;
             } else {
-              _t17 = $[70];
+              _t18 = $[72];
             }
-            newData = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, dt.format("YYYY-MM-DD")), _t16, /*#__PURE__*/React.createElement("span", {
-              style: _t17
+            newData = /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", null, dt.format("YYYY-MM-DD")), _t17, /*#__PURE__*/React.createElement("span", {
+              style: _t18
             }, dt.format("HH\uC2DC MM\uBD84")));
           }
         }
@@ -2452,46 +2402,46 @@ function PTableBodyCell(t0) {
   if (column.type !== "img") {
     var tooltip;
     if (column.onGetTooltip) {
-      var _t18;
-      if ($[71] !== column || $[72] !== index || $[73] !== item) {
-        _t18 = column.onGetTooltip(item, index);
-        $[71] = column;
-        $[72] = index;
-        $[73] = item;
-        $[74] = _t18;
-      } else {
-        _t18 = $[74];
-      }
-      tooltip = _t18;
-    }
-    if (tooltip) {
       var _t19;
-      if ($[75] !== newData) {
-        _t19 = /*#__PURE__*/React.isValidElement(newData) ? newData.type === React.Fragment ? /*#__PURE__*/React.createElement("span", null, newData) : newData : /*#__PURE__*/React.createElement("span", null, newData);
-        $[75] = newData;
+      if ($[73] !== column || $[74] !== index || $[75] !== item) {
+        _t19 = column.onGetTooltip(item, index);
+        $[73] = column;
+        $[74] = index;
+        $[75] = item;
         $[76] = _t19;
       } else {
         _t19 = $[76];
       }
+      tooltip = _t19;
+    }
+    if (tooltip) {
       var _t20;
-      if ($[77] !== column.tooltipProps || $[78] !== _t19 || $[79] !== tooltip) {
-        _t20 = /*#__PURE__*/React.createElement(material.Tooltip, _extends({
+      if ($[77] !== newData) {
+        _t20 = /*#__PURE__*/React.isValidElement(newData) ? newData.type === React.Fragment ? /*#__PURE__*/React.createElement("span", null, newData) : newData : /*#__PURE__*/React.createElement("span", null, newData);
+        $[77] = newData;
+        $[78] = _t20;
+      } else {
+        _t20 = $[78];
+      }
+      var _t21;
+      if ($[79] !== column.tooltipProps || $[80] !== _t20 || $[81] !== tooltip) {
+        _t21 = /*#__PURE__*/React.createElement(material.Tooltip, _extends({
           className: "PTableBodyCell-tooltip",
           title: tooltip
-        }, column.tooltipProps), _t19);
-        $[77] = column.tooltipProps;
-        $[78] = _t19;
-        $[79] = tooltip;
+        }, column.tooltipProps), _t20);
+        $[79] = column.tooltipProps;
         $[80] = _t20;
+        $[81] = tooltip;
+        $[82] = _t21;
       } else {
-        _t20 = $[80];
+        _t21 = $[82];
       }
-      newData = _t20;
+      newData = _t21;
     }
   }
   var data = newData;
   var t9;
-  if ($[81] !== column || $[82] !== onClick) {
+  if ($[83] !== column || $[84] !== onClick) {
     t9 = function t9(item_0, index_0) {
       if (column.onClick) {
         column.onClick(item_0, index_0);
@@ -2501,25 +2451,25 @@ function PTableBodyCell(t0) {
         }
       }
     };
-    $[81] = column;
-    $[82] = onClick;
-    $[83] = t9;
+    $[83] = column;
+    $[84] = onClick;
+    $[85] = t9;
   } else {
-    t9 = $[83];
+    t9 = $[85];
   }
   var handleClick = t9;
   var t10;
-  if ($[84] !== className) {
+  if ($[86] !== className) {
     t10 = classNames("PTableBodyCell", className);
-    $[84] = className;
-    $[85] = t10;
+    $[86] = className;
+    $[87] = t10;
   } else {
-    t10 = $[85];
+    t10 = $[87];
   }
   var t11 = column.onClick || onClick ? handleClick : undefined;
   var t12 = !isHidden && data;
   var t13;
-  if ($[86] !== column || $[87] !== defaultAlign || $[88] !== defaultEllipsis || $[89] !== index || $[90] !== item || $[91] !== ref || $[92] !== style || $[93] !== sx || $[94] !== t10 || $[95] !== t11 || $[96] !== t12) {
+  if ($[88] !== column || $[89] !== defaultAlign || $[90] !== defaultEllipsis || $[91] !== index || $[92] !== item || $[93] !== ref || $[94] !== style || $[95] !== sx || $[96] !== t10 || $[97] !== t11 || $[98] !== t12) {
     t13 = /*#__PURE__*/React.createElement(PTableCommonCell, {
       ref: ref,
       type: "body",
@@ -2533,20 +2483,20 @@ function PTableBodyCell(t0) {
       index: index,
       onClick: t11
     }, t12);
-    $[86] = column;
-    $[87] = defaultAlign;
-    $[88] = defaultEllipsis;
-    $[89] = index;
-    $[90] = item;
-    $[91] = ref;
-    $[92] = style;
-    $[93] = sx;
-    $[94] = t10;
-    $[95] = t11;
-    $[96] = t12;
-    $[97] = t13;
+    $[88] = column;
+    $[89] = defaultAlign;
+    $[90] = defaultEllipsis;
+    $[91] = index;
+    $[92] = item;
+    $[93] = ref;
+    $[94] = style;
+    $[95] = sx;
+    $[96] = t10;
+    $[97] = t11;
+    $[98] = t12;
+    $[99] = t13;
   } else {
-    t13 = $[97];
+    t13 = $[99];
   }
   return t13;
 }
@@ -4292,7 +4242,9 @@ function PTable(t0) {
       style: tableStyle_0
     }, tableTopHead, tableBody, tableFooter))), finalColumns && paging && paging.total > 0 && /*#__PURE__*/React.createElement(material.Stack, {
       ref: fullHeight ? pagingHeightResizeDetector : undefined,
-      alignItems: pagingAlign,
+      sx: {
+        alignItems: pagingAlign
+      },
       style: pagingStyle_0
     }, /*#__PURE__*/React.createElement(PTablePagination, {
       className: pagination === null || pagination === void 0 ? void 0 : pagination.className,
@@ -5076,9 +5028,7 @@ function PSearchTable(t0) {
   }
   var t32;
   if ($[77] !== searchView || $[78] !== sx || $[79] !== t29 || $[80] !== t30 || $[81] !== t31 || $[82] !== tableView) {
-    t32 = /*#__PURE__*/React.createElement(material.Grid, {
-      container: true,
-      direction: "column",
+    t32 = /*#__PURE__*/React.createElement(material.Stack, {
       spacing: 1,
       className: t29,
       style: t30,

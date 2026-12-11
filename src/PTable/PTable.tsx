@@ -1,6 +1,6 @@
 import React, { type CSSProperties, useCallback, useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
-import { Table as MuiTable, TableBody, TableRow, TableCell, Paper, Stack, TableFooter, Icon, Box } from '@mui/material';
+import { Table as MuiTable, TableBody, TableRow, TableCell, Paper, TableFooter, Icon, Box, Stack } from '@mui/material';
 import SimpleBarCore from 'simplebar-core';
 import { useResizeDetector } from 'react-resize-detector';
 import { type PTableProps as Props, type PTableCommands, type PTableColumn, type PTableItem } from './PTable.types';
@@ -972,7 +972,11 @@ function PTable<T extends PTableItem = PTableItem>({
           </Box>
         )}
         {finalColumns && paging && paging.total > 0 && (
-          <Stack ref={fullHeight ? pagingHeightResizeDetector : undefined} alignItems={pagingAlign} style={pagingStyle}>
+          <Stack
+            ref={fullHeight ? pagingHeightResizeDetector : undefined}
+            sx={{ alignItems: pagingAlign }}
+            style={pagingStyle}
+          >
             <PTablePagination
               className={pagination?.className}
               style={pagination?.style}

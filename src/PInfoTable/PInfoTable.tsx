@@ -227,7 +227,7 @@ function PInfoTable<T extends PInfoTableInfo = PInfoTableInfo>({
 
         return item.type === 'divider' ? (
           <Grid key={idx} size={{ xs: 12 }}>
-            <Stack direction='row' spacing={0.5} alignItems='center'>
+            <Stack direction='row' spacing={0.5} sx={{ alignItems: 'center' }}>
               {item.icon && (
                 <PIcon sx={{ color: item.dividerColor || dividerColor }} size='small'>
                   {item.icon}
@@ -257,7 +257,7 @@ function PInfoTable<T extends PInfoTableInfo = PInfoTableInfo>({
           </Grid>
         ) : (
           <Grid key={idx} size={sizeProps} className={item.className} style={item.style} sx={item.sx}>
-            <Stack direction='row' spacing={0.5} alignItems='center'>
+            <Stack direction='row' spacing={0.5} sx={{ alignItems: 'center' }}>
               {item.icon && (
                 <PIcon sx={{ color: finalLabelColor }} size='small'>
                   CalendarMonth

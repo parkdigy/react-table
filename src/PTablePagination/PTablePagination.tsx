@@ -5,7 +5,7 @@ import { Pagination, Stack } from '@mui/material';
 
 const PTablePagination = ({ className, style, sx, paging, align, onChange }: Props) => {
   return (
-    <Stack alignItems={align}>
+    <Stack sx={{ alignItems: align }}>
       <Pagination
         count={paging.last_page}
         page={paging.current_page}

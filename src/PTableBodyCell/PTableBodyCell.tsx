@@ -175,7 +175,7 @@ function PTableBodyCell<T extends PTableItem = PTableItem>({
         newData = (
           <StyledButtonsBox
             className='PTableBodyCell-buttons-box'
-            justifyContent={buttonsBoxJustifyContent}
+            sx={{ justifyContent: buttonsBoxJustifyContent }}
             onClick={menuOpen ? undefined : (e) => e.stopPropagation()}
           >
             {newData}

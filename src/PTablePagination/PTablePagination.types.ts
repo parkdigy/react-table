@@ -1,4 +1,4 @@
-import { type StackProps } from '@mui/material';
+import { type AllSystemCSSProperties } from '@mui/system';
 import { type PTableCommonSxProps } from '../@types';
 
 export interface PTablePaging {
@@ -10,6 +10,6 @@ export interface PTablePaging {
 
 export interface PTablePaginationProps extends Pick<PTableCommonSxProps, 'className' | 'style' | 'sx'> {
   paging: PTablePaging;
-  align?: StackProps['alignItems'];
+  align?: AllSystemCSSProperties['alignItems'];
   onChange?: (page: number) => void;
 }

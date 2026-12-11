@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
-import { Grid } from '@mui/material';
+import { Grid, Stack } from '@mui/material';
 import {
   type PSearchTableProps as Props,
   type PSearchTableCommands,
@@ -358,7 +358,12 @@ function PSearchTable<T extends PTableItem = PTableItem>({
                     break;
                 }
 
-                if (resetValue != null && !equal(resetValue, value) && value !== undefined && typeof value !== 'object') {
+                if (
+                  resetValue != null &&
+                  !equal(resetValue, value) &&
+                  value !== undefined &&
+                  typeof value !== 'object'
+                ) {
                   hashes.push(`${name}=${encodeURIComponent(value)}`);
                 }
               }
@@ -457,10 +462,13 @@ function PSearchTable<T extends PTableItem = PTableItem>({
   );
 
   const externalTableRef = tableInfo.ref;
-  const handleTableRef = useCallback((commands: PTableCommands<T>) => {
-    assignTableRef(externalTableRef, commands);
-    tableRef.current = commands || undefined;
-  }, [externalTableRef]);
+  const handleTableRef = useCallback(
+    (commands: PTableCommands<T>) => {
+      assignTableRef(externalTableRef, commands);
+      tableRef.current = commands || undefined;
+    },
+    [externalTableRef]
+  );
 
   const tableView = useMemo(
     () => (
@@ -480,9 +488,7 @@ function PSearchTable<T extends PTableItem = PTableItem>({
   );
 
   return (
-    <Grid
-      container
-      direction='column'
+    <Stack
       spacing={1}
       className={classNames('PSearchTable', className)}
       style={fullHeight ? { ...initStyle, flex: 1, display: 'flex' } : initStyle}
@@ -491,7 +497,7 @@ function PSearchTable<T extends PTableItem = PTableItem>({
       {searchView}
       {betweenSearchTableComponent && <Grid>{betweenSearchTableComponent}</Grid>}
       {tableView}
-    </Grid>
+    </Stack>
   );
 }
 
