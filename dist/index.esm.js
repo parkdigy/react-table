@@ -1,4 +1,4 @@
-import {c}from'react/compiler-runtime';import*as React from'react';import React__default,{useRef,useState,useCallback,useEffect,createContext,useContext,useId}from'react';import classNames from'classnames';import {styled,Box,IconButton,Grid,Stack,TableRow,lighten,TableCell,Pagination,Checkbox,useTheme,TableHead,Tooltip,TableBody,Icon,TableFooter,Paper,Table,Grow,ClickAwayListener,Popper}from'@mui/material';import dayjs from'dayjs';import {notEmpty,empty,ifUndefined,equal}from'@pdg/compare';import {formatPersonalNo,formatBusinessNo,formatTelNo,formatNumber}from'@pdg/formatting';import {PIcon,PCopyToClipboard,PButton}from'@pdg/react-component';import {useAutoUpdateRef,useChanged,useEventEffect,useFirstSkipChanged,useEventLayoutEffect,useForwardRef}from'@pdg/react-hook';import {PSearch,PSearchGroup,PFormHidden}from'@pdg/react-form';import {useSensors,useSensor,MouseSensor,TouchSensor,KeyboardSensor,DndContext,closestCenter}from'@dnd-kit/core';import {useSortable,SortableContext,verticalListSortingStrategy,sortableKeyboardCoordinates,arrayMove}from'@dnd-kit/sortable';import SimpleBar from'simplebar-react';import {v4}from'uuid';import {useInView}from'react-intersection-observer';import {useLocation}from'react-router';function insertStyle(css) {
+import {c}from'react/compiler-runtime';import*as React from'react';import React__default,{useRef,useState,useCallback,useEffect,createContext,useContext,useId}from'react';import classNames from'classnames';import {styled,Box,IconButton,Grid,Stack,Pagination,TableRow,lighten,TableCell,Checkbox,useTheme,TableHead,Tooltip,TableBody,Icon,TableFooter,Paper,Table,Grow,ClickAwayListener,Popper}from'@mui/material';import dayjs from'dayjs';import {notEmpty,empty,equal,ifUndefined}from'@pdg/compare';import {formatPersonalNo,formatBusinessNo,formatTelNo,formatNumber}from'@pdg/formatting';import {PIcon,PCopyToClipboard,PButton}from'@pdg/react-component';import {useAutoUpdateRef,useChanged,useFirstSkipChanged,useForwardRef,useEventEffect,useEventLayoutEffect}from'@pdg/react-hook';import {PSearch,PSearchGroup,PFormHidden}from'@pdg/react-form';import {useLocation}from'react-router';import SimpleBar from'simplebar-react';import {useSensors,useSensor,MouseSensor,TouchSensor,KeyboardSensor,DndContext,closestCenter}from'@dnd-kit/core';import {useSortable,SortableContext,verticalListSortingStrategy,sortableKeyboardCoordinates,arrayMove}from'@dnd-kit/sortable';import {v4}from'uuid';import {useInView}from'react-intersection-observer';function insertStyle(css) {
     if (typeof window === 'undefined')
         return;
     const style = document.createElement('style');
@@ -188,7 +188,15 @@ function typographyColorToSxColor(color) {
   } else {
     return color;
   }
-}function PInfoTable(t0) {
+}var deHash = function deHash() {
+  var values = {};
+  var hash = window.location.hash.substring(1);
+  hash.replace(/([^=&]+)=([^&]*)/g, function (substring, key, value) {
+    values[decodeURIComponent(key)] = decodeURIComponent(value);
+    return substring;
+  });
+  return values;
+};function PInfoTable(t0) {
   var $ = c(32);
   var cols = t0.cols,
     t1 = t0.spacing,
@@ -559,7 +567,92 @@ function typographyColorToSxColor(color) {
     t8 = $[31];
   }
   return t8;
-}// src/compat/function/debounce.ts
+}var _excluded$4 = ["ref", "searchGroups"];
+var getSearchInfo$1 = function getSearchInfo(search) {
+  var searchInfo = {};
+  if (search) {
+    var ref = search.ref,
+      searchGroups = search.searchGroups,
+      props = _objectWithoutProperties(search, _excluded$4);
+    searchInfo.ref = ref;
+    searchInfo.searchGroups = searchGroups;
+    searchInfo.props = props;
+  }
+  return searchInfo;
+};var PTablePagination = function PTablePagination(t0) {
+  var $ = c(16);
+  var className = t0.className,
+    style = t0.style,
+    sx = t0.sx,
+    paging = t0.paging,
+    align = t0.align,
+    onChange = t0.onChange;
+  var t1;
+  if ($[0] !== align) {
+    t1 = {
+      alignItems: align
+    };
+    $[0] = align;
+    $[1] = t1;
+  } else {
+    t1 = $[1];
+  }
+  var t2 = paging.last_page;
+  var t3 = paging.current_page;
+  var t4;
+  if ($[2] !== className) {
+    t4 = classNames("PTablePagination", className);
+    $[2] = className;
+    $[3] = t4;
+  } else {
+    t4 = $[3];
+  }
+  var t5;
+  if ($[4] !== onChange) {
+    t5 = function t5(e, page) {
+      if (onChange) {
+        onChange(page);
+      }
+    };
+    $[4] = onChange;
+    $[5] = t5;
+  } else {
+    t5 = $[5];
+  }
+  var t6;
+  if ($[6] !== paging.current_page || $[7] !== paging.last_page || $[8] !== style || $[9] !== sx || $[10] !== t4 || $[11] !== t5) {
+    t6 = /*#__PURE__*/React__default.createElement(Pagination, {
+      count: t2,
+      page: t3,
+      color: "primary",
+      className: t4,
+      style: style,
+      sx: sx,
+      onChange: t5
+    });
+    $[6] = paging.current_page;
+    $[7] = paging.last_page;
+    $[8] = style;
+    $[9] = sx;
+    $[10] = t4;
+    $[11] = t5;
+    $[12] = t6;
+  } else {
+    t6 = $[12];
+  }
+  var t7;
+  if ($[13] !== t1 || $[14] !== t6) {
+    t7 = /*#__PURE__*/React__default.createElement(Stack, {
+      sx: t1
+    }, t6);
+    $[13] = t1;
+    $[14] = t6;
+    $[15] = t7;
+  } else {
+    t7 = $[15];
+  }
+  return t7;
+};// src/compat/function/debounce.ts
 function debounce(func, debounceMs = 0, options = {}) {
 	if (typeof options !== "object") options = {};
 	const { leading = false, trailing = true } = options;
@@ -860,6 +953,776 @@ function useResizeDetector({ skipOnMount = false, refreshMode, refreshRate = 100
         };
     }, [resizeHandler, refElement]);
     return Object.assign({ ref: refProxy }, (disableRerender ? sizeRef.current : size));
+}function PSearchList(t0) {
+  var $ = c(91);
+  var ref = t0.ref,
+    className = t0.className,
+    initStyle = t0.style,
+    sx = t0.sx,
+    color = t0.color,
+    hash = t0.hash,
+    fullHeight = t0.fullHeight,
+    search = t0.search,
+    betweenSearchListComponent = t0.betweenSearchListComponent,
+    items = t0.items,
+    paging = t0.paging,
+    t1 = t0.pagingAlign,
+    spacing = t0.spacing,
+    slotProps = t0.slotProps,
+    onGetData = t0.onGetData,
+    onRenderItem = t0.onRenderItem,
+    onRequestHashChange = t0.onRequestHashChange;
+  var pagingAlign = t1 === undefined ? "center" : t1;
+  var location = useLocation();
+  var simpleBarRef = useRef(null);
+  var initPathRef = useRef(location.pathname);
+  var searchRef = useRef(undefined);
+  var t2;
+  if ($[0] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t2 = {};
+    $[0] = t2;
+  } else {
+    t2 = $[0];
+  }
+  var lastGetDataDataRef = useRef(t2);
+  var onGetDataRef = useAutoUpdateRef(onGetData);
+  var onRequestHashChangeRef = useAutoUpdateRef(onRequestHashChange);
+  var _useState = useState(),
+    _useState2 = _slicedToArray(_useState, 2),
+    containerHeight = _useState2[0],
+    setContainerHeight = _useState2[1];
+  var _useState3 = useState(),
+    _useState4 = _slicedToArray(_useState3, 2),
+    pagingHeight = _useState4[0],
+    setPagingHeight = _useState4[1];
+  var _useState5 = useState(true),
+    _useState6 = _slicedToArray(_useState5, 2),
+    isFirstSearchSubmit = _useState6[0],
+    setIsFirstSearchSubmit = _useState6[1];
+  var t3;
+  if ($[1] !== items || $[2] !== paging) {
+    t3 = items ? {
+      items: items,
+      paging: paging
+    } : undefined;
+    $[1] = items;
+    $[2] = paging;
+    $[3] = t3;
+  } else {
+    t3 = $[3];
+  }
+  var _useState7 = useState(t3),
+    _useState8 = _slicedToArray(_useState7, 2),
+    listData = _useState8[0],
+    setListData = _useState8[1];
+  var t4;
+  var t5;
+  if ($[4] !== items || $[5] !== paging) {
+    t4 = function t4() {
+      if (items) {
+        setListData({
+          items: items,
+          paging: paging
+        });
+      } else {
+        setListData(undefined);
+      }
+    };
+    t5 = [items, paging];
+    $[4] = items;
+    $[5] = paging;
+    $[6] = t4;
+    $[7] = t5;
+  } else {
+    t4 = $[6];
+    t5 = $[7];
+  }
+  useChanged(t4, t5);
+  var _useResizeDetector = useResizeDetector({
+      handleHeight: true,
+      handleWidth: false,
+      onResize: function onResize() {
+        if (containerHeightDetector.current) {
+          setContainerHeight(containerHeightDetector.current.getBoundingClientRect().height);
+        } else {
+          setContainerHeight(undefined);
+        }
+      }
+    }),
+    t6 = _useResizeDetector.ref;
+  var containerHeightDetector = t6;
+  var _useResizeDetector2 = useResizeDetector({
+      handleHeight: true,
+      handleWidth: false,
+      onResize: function onResize() {
+        if (pagingHeightResizeDetector.current) {
+          setPagingHeight(pagingHeightResizeDetector.current.getBoundingClientRect().height);
+        } else {
+          setPagingHeight(undefined);
+        }
+      }
+    }),
+    t7 = _useResizeDetector2.ref;
+  var pagingHeightResizeDetector = t7;
+  var t8;
+  if ($[8] !== search) {
+    t8 = function t8() {
+      return getSearchInfo$1(search);
+    };
+    $[8] = search;
+    $[9] = t8;
+  } else {
+    t8 = $[9];
+  }
+  var _useState9 = useState(t8),
+    _useState0 = _slicedToArray(_useState9, 2),
+    searchInfo = _useState0[0],
+    setSearchInfo = _useState0[1];
+  var t10;
+  var t9;
+  if ($[10] !== search) {
+    t9 = function t9() {
+      return setSearchInfo(getSearchInfo$1(search));
+    };
+    t10 = [search];
+    $[10] = search;
+    $[11] = t10;
+    $[12] = t9;
+  } else {
+    t10 = $[11];
+    t9 = $[12];
+  }
+  useFirstSkipChanged(t9, t10);
+  var t11;
+  if ($[13] !== onGetDataRef) {
+    t11 = function t11(data) {
+      lastGetDataDataRef.current = data;
+      if (onGetDataRef.current) {
+        onGetDataRef.current(data).then(setListData);
+      }
+    };
+    $[13] = onGetDataRef;
+    $[14] = t11;
+  } else {
+    t11 = $[14];
+  }
+  var getData = t11;
+  var getDataRef = useAutoUpdateRef(getData);
+  var t12;
+  if ($[15] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t12 = function t12() {
+      var _simpleBarRef$current;
+      (_simpleBarRef$current = simpleBarRef.current) === null || _simpleBarRef$current === void 0 || (_simpleBarRef$current = _simpleBarRef$current.getScrollElement()) === null || _simpleBarRef$current === void 0 || _simpleBarRef$current.scrollTo({
+        top: 0
+      });
+    };
+    $[15] = t12;
+  } else {
+    t12 = $[15];
+  }
+  var simpleBarScrollToTop = t12;
+  var t13;
+  if ($[16] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t13 = function t13() {
+      var commands = searchRef.current;
+      if (commands) {
+        commands.resetAll();
+        var hashValues = deHash();
+        Object.entries(hashValues).forEach(function (t14) {
+          var _t = _slicedToArray(t14, 2),
+            name = _t[0],
+            value = _t[1];
+          if (name === "page") {
+            commands.setValue(name, Number(value) || 1);
+          } else {
+            var itemCommands = commands.getItem(name);
+            if (itemCommands) {
+              bb55: switch (itemCommands.getType()) {
+                case "PFormCheckbox":
+                  {
+                    if (notEmpty(value)) {
+                      var _itemCommands$getValu;
+                      var checkCommands = itemCommands;
+                      if (value.toString() === ((_itemCommands$getValu = itemCommands.getValue()) === null || _itemCommands$getValu === void 0 ? void 0 : _itemCommands$getValu.toString())) {
+                        checkCommands.setChecked(true);
+                      } else {
+                        var _checkCommands$getUnc;
+                        if (value.toString() === ((_checkCommands$getUnc = checkCommands.getUncheckedValue()) === null || _checkCommands$getUnc === void 0 ? void 0 : _checkCommands$getUnc.toString())) {
+                          checkCommands.setChecked(false);
+                        }
+                      }
+                    }
+                    break bb55;
+                  }
+                case "PFormDatePicker":
+                case "PFormDateTimePicker":
+                case "PFormTimePicker":
+                  {
+                    if (notEmpty(value)) {
+                      var dateCommands = itemCommands;
+                      var format_0 = dateCommands.getFormValueFormat();
+                      var itemValue = dayjs(value, format_0);
+                      itemCommands.setValue(itemValue.isValid() ? itemValue : null);
+                    } else {
+                      itemCommands.setValue(null);
+                    }
+                    break bb55;
+                  }
+                case "PFormDateRangePicker":
+                  {
+                    var dateRangePickerCommands_0 = itemCommands;
+                    var fromName_0 = dateRangePickerCommands_0.getFormValueFromName();
+                    var toName_0 = dateRangePickerCommands_0.getFormValueToName();
+                    var format = dateRangePickerCommands_0.getFormValueFormat();
+                    if (name === fromName_0) {
+                      if (notEmpty(value)) {
+                        var startValue = dayjs(value, format);
+                        dateRangePickerCommands_0.setFromValue(startValue.isValid() ? startValue : null);
+                      } else {
+                        dateRangePickerCommands_0.setFromValue(null);
+                      }
+                    } else {
+                      if (name === toName_0) {
+                        if (notEmpty(value)) {
+                          var endValue = dayjs(value, format);
+                          dateRangePickerCommands_0.setToValue(endValue.isValid() ? endValue : null);
+                        } else {
+                          dateRangePickerCommands_0.setToValue(null);
+                        }
+                      }
+                    }
+                    break bb55;
+                  }
+                case "PFormYearRangePicker":
+                  {
+                    var dateRangePickerCommands = itemCommands;
+                    var fromName = dateRangePickerCommands.getFormValueFromName();
+                    var toName = dateRangePickerCommands.getFormValueToName();
+                    if (name === fromName) {
+                      dateRangePickerCommands.setFromValue(notEmpty(value) ? Number(value) : null);
+                    } else {
+                      if (name === toName) {
+                        dateRangePickerCommands.setToValue(notEmpty(value) ? Number(value) : null);
+                      }
+                    }
+                    break bb55;
+                  }
+                case "PFormMonthPicker":
+                  {
+                    var monthCommands = itemCommands;
+                    var yearName = monthCommands.getFormValueYearName();
+                    var monthName = monthCommands.getFormValueMonthName();
+                    if (name === yearName) {
+                      monthCommands.setYear(notEmpty(value) ? Number(value) : null);
+                    } else {
+                      if (name === monthName) {
+                        monthCommands.setMonth(notEmpty(value) ? Number(value) : null);
+                      }
+                    }
+                    break bb55;
+                  }
+                case "PFormMonthRangePicker":
+                  {
+                    var monthRangeCommands = itemCommands;
+                    var fromYearName = monthRangeCommands.getFormValueFromYearName();
+                    var fromMonthName = monthRangeCommands.getFormValueFromMonthName();
+                    var toYearName = monthRangeCommands.getFormValueToYearName();
+                    var toMonthName = monthRangeCommands.getFormValueToMonthName();
+                    if (name === fromYearName) {
+                      monthRangeCommands.setFromYear(notEmpty(value) ? Number(value) : null);
+                    } else {
+                      if (name === fromMonthName) {
+                        monthRangeCommands.setFromMonth(notEmpty(value) ? Number(value) : null);
+                      } else {
+                        if (name === toYearName) {
+                          monthRangeCommands.setToYear(notEmpty(value) ? Number(value) : null);
+                        } else {
+                          if (name === toMonthName) {
+                            monthRangeCommands.setToMonth(notEmpty(value) ? Number(value) : null);
+                          }
+                        }
+                      }
+                    }
+                    break bb55;
+                  }
+                default:
+                  {
+                    commands.setValue(name, value);
+                  }
+              }
+            }
+          }
+        });
+        return commands.getAllFormValue();
+      }
+    };
+    $[16] = t13;
+  } else {
+    t13 = $[16];
+  }
+  var hashToSearchValue = t13;
+  var hashToSearchValueRef = useAutoUpdateRef(hashToSearchValue);
+  listData === null || listData === void 0 || listData.items;
+  var t14;
+  if ($[17] !== getData || $[18] !== hash) {
+    t14 = function t14(page) {
+      if (page != null) {
+        simpleBarScrollToTop();
+      }
+      var finalData;
+      if (lastGetDataDataRef.current) {
+        finalData = _objectSpread2({}, lastGetDataDataRef.current);
+        if (page != null) {
+          var _searchRef$current;
+          (_searchRef$current = searchRef.current) === null || _searchRef$current === void 0 || _searchRef$current.setValue("page", page);
+          finalData.page = page;
+        }
+      } else {
+        var _searchRef$current3;
+        if (hash) {
+          hashToSearchValue();
+        }
+        if (page != null) {
+          var _searchRef$current2;
+          (_searchRef$current2 = searchRef.current) === null || _searchRef$current2 === void 0 || _searchRef$current2.setValue("page", page);
+        }
+        finalData = ((_searchRef$current3 = searchRef.current) === null || _searchRef$current3 === void 0 ? void 0 : _searchRef$current3.getAllFormValue()) || {};
+      }
+      getData(finalData);
+    };
+    $[17] = getData;
+    $[18] = hash;
+    $[19] = t14;
+  } else {
+    t14 = $[19];
+  }
+  var t15;
+  var t16;
+  if ($[20] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t15 = function t15() {
+      return lastGetDataDataRef.current || {};
+    };
+    t16 = function t16() {
+      return searchRef.current;
+    };
+    $[20] = t15;
+    $[21] = t16;
+  } else {
+    t15 = $[20];
+    t16 = $[21];
+  }
+  var t17;
+  if ($[22] !== (listData === null || listData === void 0 ? void 0 : listData.items)) {
+    t17 = function t17() {
+      return listData === null || listData === void 0 ? void 0 : listData.items;
+    };
+    $[22] = listData === null || listData === void 0 ? void 0 : listData.items;
+    $[23] = t17;
+  } else {
+    t17 = $[23];
+  }
+  var t18;
+  if ($[24] !== t14 || $[25] !== t17) {
+    t18 = {
+      reload: t14,
+      getLastLoadData: t15,
+      getSearch: t16,
+      getItems: t17
+    };
+    $[24] = t14;
+    $[25] = t17;
+    $[26] = t18;
+  } else {
+    t18 = $[26];
+  }
+  useForwardRef(ref, t18);
+  var t19;
+  if ($[27] !== getDataRef || $[28] !== hash || $[29] !== hashToSearchValueRef || $[30] !== location.pathname) {
+    t19 = function t19() {
+      if (hash && location.pathname === initPathRef.current) {
+        var data_0 = hashToSearchValueRef.current();
+        if (data_0) {
+          getDataRef.current(data_0);
+        }
+      }
+    };
+    $[27] = getDataRef;
+    $[28] = hash;
+    $[29] = hashToSearchValueRef;
+    $[30] = location.pathname;
+    $[31] = t19;
+  } else {
+    t19 = $[31];
+  }
+  var t20;
+  if ($[32] !== hash || $[33] !== location.hash || $[34] !== location.pathname) {
+    t20 = [hash, location.pathname, location.hash];
+    $[32] = hash;
+    $[33] = location.hash;
+    $[34] = location.pathname;
+    $[35] = t20;
+  } else {
+    t20 = $[35];
+  }
+  useEventEffect(t19, t20);
+  var t21;
+  if ($[36] !== getDataRef || $[37] !== location.hash || $[38] !== onRequestHashChangeRef) {
+    t21 = function t21(params) {
+      if (onRequestHashChangeRef.current) {
+        var hashes = [];
+        Object.keys(params).forEach(function (name_0) {
+          var value_0 = params[name_0];
+          if (name_0 === "page") {
+            if (Number(value_0) > 1) {
+              hashes.push("".concat(name_0, "=").concat(value_0));
+            }
+          } else {
+            if (searchRef.current) {
+              var itemCommands_0 = searchRef.current.getItem(name_0);
+              if (itemCommands_0) {
+                var resetValue = null;
+                bb252: switch (itemCommands_0.getType()) {
+                  case "PFormDateRangePicker":
+                  case "PFormYearRangePicker":
+                    {
+                      var commands_2 = itemCommands_0;
+                      var itemName_1 = itemCommands_0.getName();
+                      var fromName_1 = commands_2.getFormValueFromName();
+                      var fromSuffix = commands_2.getFormValueFromNameSuffix();
+                      var toName_1 = commands_2.getFormValueToName();
+                      var toSuffix = commands_2.getFormValueToNameSuffix();
+                      if (name_0 === fromName_1) {
+                        resetValue = searchRef.current.getFormReset(itemName_1, fromSuffix);
+                      } else {
+                        if (name_0 === toName_1) {
+                          resetValue = searchRef.current.getFormReset(itemName_1, toSuffix);
+                        }
+                      }
+                      break bb252;
+                    }
+                  case "PFormMonthPicker":
+                    {
+                      var commands_1 = itemCommands_0;
+                      var itemName_0 = commands_1.getName();
+                      var yearName_0 = commands_1.getFormValueYearName();
+                      var yearSuffix = commands_1.getFormValueYearNameSuffix();
+                      var monthName_0 = commands_1.getFormValueMonthName();
+                      var monthSuffix = commands_1.getFormValueMonthNameSuffix();
+                      if (name_0 === yearName_0) {
+                        resetValue = searchRef.current.getFormReset(itemName_0, yearSuffix);
+                      } else {
+                        if (name_0 === monthName_0) {
+                          resetValue = searchRef.current.getFormReset(itemName_0, monthSuffix);
+                        }
+                      }
+                      break bb252;
+                    }
+                  case "PFormMonthRangePicker":
+                    {
+                      var commands_0 = itemCommands_0;
+                      var itemName = commands_0.getName();
+                      var fromYearName_0 = commands_0.getFormValueFromYearName();
+                      var fromYearSuffix = commands_0.getFormValueFromYearNameSuffix();
+                      var fromMonthName_0 = commands_0.getFormValueFromMonthName();
+                      var fromMonthSuffix = commands_0.getFormValueFromMonthNameSuffix();
+                      var toYearName_0 = commands_0.getFormValueToYearName();
+                      var toYearSuffix = commands_0.getFormValueToYearNameSuffix();
+                      var toMonthName_0 = commands_0.getFormValueToMonthName();
+                      var toMonthSuffix = commands_0.getFormValueToMonthNameSuffix();
+                      if (name_0 === fromYearName_0) {
+                        resetValue = searchRef.current.getFormReset(itemName, fromYearSuffix);
+                      } else {
+                        if (name_0 === fromMonthName_0) {
+                          resetValue = searchRef.current.getFormReset(itemName, fromMonthSuffix);
+                        } else {
+                          if (name_0 === toYearName_0) {
+                            resetValue = searchRef.current.getFormReset(itemName, toYearSuffix);
+                          } else {
+                            if (name_0 === toMonthName_0) {
+                              resetValue = searchRef.current.getFormReset(itemName, toMonthSuffix);
+                            }
+                          }
+                        }
+                      }
+                      break bb252;
+                    }
+                  default:
+                    {
+                      resetValue = searchRef.current.getFormReset(name_0);
+                    }
+                }
+                if (resetValue != null && !equal(resetValue, value_0) && value_0 !== undefined && _typeof(value_0) !== "object") {
+                  hashes.push("".concat(name_0, "=").concat(encodeURIComponent(value_0)));
+                }
+              }
+            }
+          }
+        });
+        var finalHash = hashes.join("&");
+        if (location.hash.substring(1) === finalHash) {
+          getDataRef.current(params);
+        } else {
+          onRequestHashChangeRef.current(hashes.join("&"));
+        }
+      }
+    };
+    $[36] = getDataRef;
+    $[37] = location.hash;
+    $[38] = onRequestHashChangeRef;
+    $[39] = t21;
+  } else {
+    t21 = $[39];
+  }
+  var hashChange = t21;
+  var t22;
+  if ($[40] !== getData || $[41] !== hash || $[42] !== hashChange) {
+    t22 = function t22(page_0) {
+      var _searchRef$current4;
+      (_searchRef$current4 = searchRef.current) === null || _searchRef$current4 === void 0 || _searchRef$current4.setValue("page", page_0);
+      var finalData_0;
+      if (lastGetDataDataRef.current) {
+        finalData_0 = _objectSpread2({}, lastGetDataDataRef.current);
+        finalData_0.page = page_0;
+      } else {
+        var _searchRef$current5;
+        finalData_0 = (_searchRef$current5 = searchRef.current) === null || _searchRef$current5 === void 0 ? void 0 : _searchRef$current5.getAllFormValue();
+      }
+      if (hash) {
+        hashChange(finalData_0 || {});
+      } else {
+        getData(finalData_0 || {});
+      }
+    };
+    $[40] = getData;
+    $[41] = hash;
+    $[42] = hashChange;
+    $[43] = t22;
+  } else {
+    t22 = $[43];
+  }
+  var handlePageChange = t22;
+  var t23;
+  if ($[44] !== getData || $[45] !== hash || $[46] !== hashChange || $[47] !== isFirstSearchSubmit) {
+    t23 = function t23(data_1) {
+      simpleBarScrollToTop();
+      if (isFirstSearchSubmit) {
+        setIsFirstSearchSubmit(false);
+        if (!hash) {
+          getData(data_1);
+        }
+      } else {
+        var _searchRef$current6;
+        (_searchRef$current6 = searchRef.current) === null || _searchRef$current6 === void 0 || _searchRef$current6.setValue("page", 1);
+        var finalData_1 = _objectSpread2(_objectSpread2({}, data_1), {}, {
+          page: 1
+        });
+        if (hash) {
+          hashChange(finalData_1);
+        } else {
+          getData(finalData_1);
+        }
+      }
+    };
+    $[44] = getData;
+    $[45] = hash;
+    $[46] = hashChange;
+    $[47] = isFirstSearchSubmit;
+    $[48] = t23;
+  } else {
+    t23 = $[48];
+  }
+  var handleSearchSubmit = t23;
+  var finalPagingHeight = listData !== null && listData !== void 0 && listData.paging && listData.paging.total > 0 ? pagingHeight || 0 : 0;
+  var t24 = searchInfo.searchGroups ? undefined : "none";
+  var t25;
+  if ($[49] !== t24) {
+    t25 = {
+      display: t24
+    };
+    $[49] = t24;
+    $[50] = t25;
+  } else {
+    t25 = $[50];
+  }
+  var t26;
+  if ($[51] !== searchInfo) {
+    t26 = function t26(commands_3) {
+      if (searchInfo.ref) {
+        if (typeof searchInfo.ref === "function") {
+          searchInfo.ref(commands_3);
+        } else {
+          setSearchInfo(function (prev) {
+            return _objectSpread2(_objectSpread2({}, prev), {}, {
+              ref: {
+                current: commands_3
+              }
+            });
+          });
+        }
+      }
+      searchRef.current = commands_3 || undefined;
+    };
+    $[51] = searchInfo;
+    $[52] = t26;
+  } else {
+    t26 = $[52];
+  }
+  var t27;
+  if ($[53] === Symbol["for"]("react.memo_cache_sentinel")) {
+    t27 = /*#__PURE__*/React__default.createElement(PSearchGroup, {
+      hidden: true
+    }, /*#__PURE__*/React__default.createElement(PFormHidden, {
+      name: "page",
+      value: 1
+    }));
+    $[53] = t27;
+  } else {
+    t27 = $[53];
+  }
+  var t28;
+  if ($[54] !== color || $[55] !== handleSearchSubmit || $[56] !== searchInfo.props || $[57] !== searchInfo.searchGroups || $[58] !== t26) {
+    t28 = /*#__PURE__*/React__default.createElement(PSearch, _extends({
+      color: color
+    }, searchInfo.props, {
+      ref: t26,
+      autoSubmit: true,
+      onSubmit: handleSearchSubmit
+    }), t27, searchInfo.searchGroups);
+    $[54] = color;
+    $[55] = handleSearchSubmit;
+    $[56] = searchInfo.props;
+    $[57] = searchInfo.searchGroups;
+    $[58] = t26;
+    $[59] = t28;
+  } else {
+    t28 = $[59];
+  }
+  var t29;
+  if ($[60] !== t25 || $[61] !== t28) {
+    t29 = /*#__PURE__*/React__default.createElement(Grid, {
+      sx: t25
+    }, t28);
+    $[60] = t25;
+    $[61] = t28;
+    $[62] = t29;
+  } else {
+    t29 = $[62];
+  }
+  var searchView = t29;
+  var t30;
+  if ($[63] !== containerHeight || $[64] !== containerHeightDetector || $[65] !== finalPagingHeight || $[66] !== fullHeight || $[67] !== handlePageChange || $[68] !== listData || $[69] !== onRenderItem || $[70] !== pagingAlign || $[71] !== pagingHeightResizeDetector || $[72] !== (slotProps === null || slotProps === void 0 ? void 0 : slotProps.listContainer) || $[73] !== (slotProps === null || slotProps === void 0 ? void 0 : slotProps.listItem) || $[74] !== (slotProps === null || slotProps === void 0 ? void 0 : slotProps.pagingContainer) || $[75] !== spacing) {
+    slotProps === null || slotProps === void 0 || slotProps.listContainer;
+    slotProps === null || slotProps === void 0 || slotProps.pagingContainer;
+    slotProps === null || slotProps === void 0 || slotProps.listItem;
+    t30 = function (_slotProps$listContai, _slotProps$listContai2, _listData$items, _slotProps$pagingCont) {
+      var contents = /*#__PURE__*/React__default.createElement(Stack, _extends({
+        spacing: (_slotProps$listContai = slotProps === null || slotProps === void 0 || (_slotProps$listContai2 = slotProps.listContainer) === null || _slotProps$listContai2 === void 0 ? void 0 : _slotProps$listContai2.spacing) !== null && _slotProps$listContai !== void 0 ? _slotProps$listContai : spacing
+      }, slotProps === null || slotProps === void 0 ? void 0 : slotProps.listContainer), listData === null || listData === void 0 || (_listData$items = listData.items) === null || _listData$items === void 0 ? void 0 : _listData$items.map(function (item, idx) {
+        return /*#__PURE__*/React__default.createElement(Box, _extends({
+          key: idx
+        }, slotProps === null || slotProps === void 0 ? void 0 : slotProps.listItem), onRenderItem(item, idx));
+      }));
+      var paging_0 = listData !== null && listData !== void 0 && listData.paging ? /*#__PURE__*/React__default.createElement(Box, _extends({
+        style: _objectSpread2({
+          paddingTop: 15
+        }, slotProps === null || slotProps === void 0 || (_slotProps$pagingCont = slotProps.pagingContainer) === null || _slotProps$pagingCont === void 0 ? void 0 : _slotProps$pagingCont.style)
+      }, slotProps === null || slotProps === void 0 ? void 0 : slotProps.pagingContainer), /*#__PURE__*/React__default.createElement(PTablePagination, {
+        paging: listData.paging,
+        align: pagingAlign === "left" ? "flex-start" : pagingAlign === "center" ? "center" : "flex-end",
+        onChange: handlePageChange
+      })) : null;
+      return fullHeight ? /*#__PURE__*/React__default.createElement("div", {
+        ref: containerHeightDetector,
+        style: {
+          position: "relative",
+          flex: 1,
+          display: "flex",
+          flexDirection: "column"
+        }
+      }, /*#__PURE__*/React__default.createElement(SimpleBar, {
+        ref: simpleBarRef,
+        style: {
+          height: (containerHeight || 0) - (finalPagingHeight || 0) - 1,
+          flex: 1,
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          marginBottom: finalPagingHeight || 0
+        }
+      }, contents), /*#__PURE__*/React__default.createElement("div", {
+        style: {
+          flex: 1
+        }
+      }), /*#__PURE__*/React__default.createElement("div", {
+        ref: pagingHeightResizeDetector
+      }, paging_0)) : /*#__PURE__*/React__default.createElement("div", null, contents, paging_0);
+    }();
+    $[63] = containerHeight;
+    $[64] = containerHeightDetector;
+    $[65] = finalPagingHeight;
+    $[66] = fullHeight;
+    $[67] = handlePageChange;
+    $[68] = listData;
+    $[69] = onRenderItem;
+    $[70] = pagingAlign;
+    $[71] = pagingHeightResizeDetector;
+    $[72] = slotProps === null || slotProps === void 0 ? void 0 : slotProps.listContainer;
+    $[73] = slotProps === null || slotProps === void 0 ? void 0 : slotProps.listItem;
+    $[74] = slotProps === null || slotProps === void 0 ? void 0 : slotProps.pagingContainer;
+    $[75] = spacing;
+    $[76] = t30;
+  } else {
+    t30 = $[76];
+  }
+  var listView = t30;
+  var t31;
+  if ($[77] !== className) {
+    t31 = classNames("PSearchList", className);
+    $[77] = className;
+    $[78] = t31;
+  } else {
+    t31 = $[78];
+  }
+  var t32;
+  if ($[79] !== fullHeight || $[80] !== initStyle) {
+    t32 = fullHeight ? _objectSpread2(_objectSpread2({}, initStyle), {}, {
+      flex: 1,
+      display: "flex"
+    }) : initStyle;
+    $[79] = fullHeight;
+    $[80] = initStyle;
+    $[81] = t32;
+  } else {
+    t32 = $[81];
+  }
+  var t33;
+  if ($[82] !== betweenSearchListComponent) {
+    t33 = betweenSearchListComponent && /*#__PURE__*/React__default.createElement(Box, null, betweenSearchListComponent);
+    $[82] = betweenSearchListComponent;
+    $[83] = t33;
+  } else {
+    t33 = $[83];
+  }
+  var t34;
+  if ($[84] !== listView || $[85] !== searchView || $[86] !== sx || $[87] !== t31 || $[88] !== t32 || $[89] !== t33) {
+    t34 = /*#__PURE__*/React__default.createElement(Stack, {
+      spacing: 1,
+      className: t31,
+      style: t32,
+      sx: sx
+    }, searchView, t33, listView);
+    $[84] = listView;
+    $[85] = searchView;
+    $[86] = sx;
+    $[87] = t31;
+    $[88] = t32;
+    $[89] = t33;
+    $[90] = t34;
+  } else {
+    t34 = $[90];
+  }
+  return t34;
 }var _templateObject$3;
 var StyledBodyRow = styled(TableRow)(function (_ref) {
   var theme = _ref.theme;
@@ -1288,80 +2151,7 @@ function _temp$4(sx_1) {
     t2 = $[6];
   }
   return t2;
-}var PTablePagination = function PTablePagination(t0) {
-  var $ = c(16);
-  var className = t0.className,
-    style = t0.style,
-    sx = t0.sx,
-    paging = t0.paging,
-    align = t0.align,
-    onChange = t0.onChange;
-  var t1;
-  if ($[0] !== align) {
-    t1 = {
-      alignItems: align
-    };
-    $[0] = align;
-    $[1] = t1;
-  } else {
-    t1 = $[1];
-  }
-  var t2 = paging.last_page;
-  var t3 = paging.current_page;
-  var t4;
-  if ($[2] !== className) {
-    t4 = classNames("PTablePagination", className);
-    $[2] = className;
-    $[3] = t4;
-  } else {
-    t4 = $[3];
-  }
-  var t5;
-  if ($[4] !== onChange) {
-    t5 = function t5(e, page) {
-      if (onChange) {
-        onChange(page);
-      }
-    };
-    $[4] = onChange;
-    $[5] = t5;
-  } else {
-    t5 = $[5];
-  }
-  var t6;
-  if ($[6] !== paging.current_page || $[7] !== paging.last_page || $[8] !== style || $[9] !== sx || $[10] !== t4 || $[11] !== t5) {
-    t6 = /*#__PURE__*/React__default.createElement(Pagination, {
-      count: t2,
-      page: t3,
-      color: "primary",
-      className: t4,
-      style: style,
-      sx: sx,
-      onChange: t5
-    });
-    $[6] = paging.current_page;
-    $[7] = paging.last_page;
-    $[8] = style;
-    $[9] = sx;
-    $[10] = t4;
-    $[11] = t5;
-    $[12] = t6;
-  } else {
-    t6 = $[12];
-  }
-  var t7;
-  if ($[13] !== t1 || $[14] !== t6) {
-    t7 = /*#__PURE__*/React__default.createElement(Stack, {
-      sx: t1
-    }, t6);
-    $[13] = t1;
-    $[14] = t6;
-    $[15] = t7;
-  } else {
-    t7 = $[15];
-  }
-  return t7;
-};function PTableContextProvider(t0) {
+}function PTableContextProvider(t0) {
   var $ = c(3);
   var children = t0.children,
     value = t0.value;
@@ -4339,15 +5129,6 @@ var getTableInfo = function getTableInfo(table) {
   } else {
     return {};
   }
-};
-var deHash = function deHash() {
-  var values = {};
-  var hash = window.location.hash.substring(1);
-  hash.replace(/([^=&]+)=([^&]*)/g, function (substring, key, value) {
-    values[decodeURIComponent(key)] = decodeURIComponent(value);
-    return substring;
-  });
-  return values;
 };function assignTableRef(ref, commands) {
   if (typeof ref === 'function') ref(commands);else if (ref) ref.current = commands;
 }
@@ -5480,4 +6261,4 @@ var PTableMenuButton = function PTableMenuButton(t0) {
 };
 function _temp(old) {
   return !old;
-}export{PInfoTable,PSearchTable,PTable,PTableBodyCell,PTableBodyRow,PTableButton,PTableCommonCell,PTableFooterCell,PTableHeadCell,PTableMenuButton,PTablePagination,PTableSortableBody,PTableSortableBodyBlock,PTableTopHead};
+}export{PInfoTable,PSearchList,PSearchTable,PTable,PTableBodyCell,PTableBodyRow,PTableButton,PTableCommonCell,PTableFooterCell,PTableHeadCell,PTableMenuButton,PTablePagination,PTableSortableBody,PTableSortableBodyBlock,PTableTopHead};

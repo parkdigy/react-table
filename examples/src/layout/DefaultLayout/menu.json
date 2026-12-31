@@ -21,6 +21,13 @@
     "icon": "TableChart"
   },
   {
+    "id": "search_list",
+    "name": "Search List",
+    "depth": 1,
+    "uri": "/search_list",
+    "icon": "ViewStream"
+  },
+  {
     "id": "info_table",
     "name": "Info Table",
     "depth": 1,

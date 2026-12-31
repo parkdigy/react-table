@@ -26,9 +26,10 @@ import {
 import { PTable, type PTableCommands, type PTableItem } from '../PTable';
 import dayjs from 'dayjs';
 import { equal, notEmpty } from '@pdg/compare';
-import { deHash, getSearchInfo, getTableInfo } from './PSearchTable.function.private';
+import { getSearchInfo, getTableInfo } from './PSearchTable.function.private';
 import { useAutoUpdateRef, useEventEffect, useFirstSkipChanged, useForwardRef } from '@pdg/react-hook';
 import { useLocation } from 'react-router';
+import { deHash } from '../@util.private';
 
 function assignTableRef<T extends PTableItem>(ref: Props<T>['table']['ref'], commands: PTableCommands<T>) {
   if (typeof ref === 'function') ref(commands);

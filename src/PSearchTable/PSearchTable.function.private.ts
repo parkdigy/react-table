@@ -1,5 +1,4 @@
 import { type PSearchTableSearchInfo, type PSearchTableProps, type PSearchTableTableInfo } from './PSearchTable.types';
-import { type Dict } from '@pdg/types';
 import { type PTableItem } from '../PTable';
 
 export const getSearchInfo = (search: PSearchTableProps['search']) => {
@@ -22,14 +21,4 @@ export const getTableInfo = <T extends PTableItem = PTableItem>(
   } else {
     return {};
   }
-};
-
-export const deHash = () => {
-  const values: Dict<string> = {};
-  const hash = window.location.hash.substring(1);
-  hash.replace(/([^=&]+)=([^&]*)/g, (substring, key, value) => {
-    values[decodeURIComponent(key)] = decodeURIComponent(value);
-    return substring;
-  });
-  return values;
 };

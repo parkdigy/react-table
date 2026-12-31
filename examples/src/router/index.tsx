@@ -1,6 +1,6 @@
 import React from 'react';
 import { Routes, Route, Navigate } from 'react-router';
-import { Home, Table, SearchTable, InfoTable } from '@comp';
+import { Home, Table, SearchTable, InfoTable, SearchList } from '@comp';
 
 const RootRoutes = () => {
   const rootPath = env.isProduction ? `/${env.name}/` : '/';
@@ -10,6 +10,7 @@ const RootRoutes = () => {
       <Route path='/' element={<Home />} />
       <Route path='/table' element={<Table />} />
       <Route path='/search_table' element={<SearchTable />} />
+      <Route path='/search_list' element={<SearchList />} />
       <Route path='/info_table' element={<InfoTable />} />
       <Route path='*' element={<Navigate to={rootPath} />} />
     </>

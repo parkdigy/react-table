@@ -3,6 +3,7 @@ import './index.scss';
 export * from './@types';
 
 export * from './PInfoTable';
+export * from './PSearchList';
 export * from './PSearchTable';
 export * from './PTable';
 export * from './PTableBodyCell';
