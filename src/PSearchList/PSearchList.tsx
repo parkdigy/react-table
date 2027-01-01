@@ -430,6 +430,8 @@ function PSearchList<T extends PSearchListItem = PSearchListItem>({
 
   const handlePageChange = useCallback(
     (page: number) => {
+      simpleBarScrollToTop();
+
       searchRef.current?.setValue('page', page);
 
       let finalData: PFormValueMap | undefined;
@@ -446,7 +448,7 @@ function PSearchList<T extends PSearchListItem = PSearchListItem>({
         getData(finalData || {});
       }
     },
-    [searchRef, hash, hashChange, getData]
+    [simpleBarScrollToTop, hash, hashChange, getData]
   );
 
   const handleSearchSubmit = useCallback(

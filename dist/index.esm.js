@@ -1478,6 +1478,7 @@ function useResizeDetector({ skipOnMount = false, refreshMode, refreshRate = 100
   if ($[40] !== getData || $[41] !== hash || $[42] !== hashChange) {
     t22 = function t22(page_0) {
       var _searchRef$current4;
+      simpleBarScrollToTop();
       (_searchRef$current4 = searchRef.current) === null || _searchRef$current4 === void 0 || _searchRef$current4.setValue("page", page_0);
       var finalData_0;
       if (lastGetDataDataRef.current) {
